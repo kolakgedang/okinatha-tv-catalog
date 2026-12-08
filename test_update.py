@@ -74,4 +74,39 @@ https://tv.example/world.m3u8
             self.assertEqual([s['url'] for s in expanded_live(cid,pattern,[{'type':'youtube','url':'https://www.youtube.com/watch?v='+old}])],['https://www.youtube.com/watch?v='+valid])
         with patch('update.api',side_effect=[{'items':[]},{'items':[video(old,'METRO TV - LIVE STREAMING 24 JAM')]}]):
             self.assertEqual(len(expanded_live(cid,pattern,[{'type':'youtube','url':'https://www.youtube.com/watch?v='+old}])),1)
+    def test_region_filter(self):
+        from update import region_ok, youtube_source, rank_youtube
+        def src(r):
+            return youtube_source({'id':'abcdefghijk','contentDetails':{'regionRestriction':r}})
+        self.assertTrue(region_ok(src({})))
+        self.assertTrue(region_ok(src({'allowed':['ID']})))
+        self.assertFalse(region_ok(src({'allowed':[]})))
+        self.assertFalse(region_ok(src({'allowed':['GB','US']})))
+        self.assertFalse(region_ok(src({'blocked':['ID']})))
+        self.assertTrue(region_ok(src({'blocked':[]})))
+        self.assertTrue(region_ok(src({'blocked':['GB']})))
+        self.assertTrue(region_ok(src({'allowed':['GB']}),'GB'))
+        self.assertEqual(rank_youtube([src({'blocked':['ID']}),src({})])[0],src({}))
+
+    def test_region_merge(self):
+        from update import youtube_source
+        base=json.loads((ROOT/'base.json').read_text())
+        restricted=youtube_source({'id':'abcdefghijk','contentDetails':{'regionRestriction':{'allowed':['GB']}}})
+        data,_,_=merge(base,base,{}, {'bbc':[restricted]},lambda _:False)
+        result,_,_=merge(base,data,{}, {},lambda _:False)
+        bbc=next(c for c in result['channels'] if c['id']=='bbc')
+        self.assertEqual(bbc['regional_sources'],[restricted])
+        self.assertNotIn(restricted,bbc['sources'])
+        self.assertTrue(bbc['sources'])
+
+    def test_region_api(self):
+        channel='official-channel'; vid='abcdefghijk'
+        search={'items':[{'id':{'videoId':vid},'snippet':{'channelId':channel,'title':'TV LIVE 24 JAM'}}]}
+        videos={'items':[{'id':vid,'snippet':{'channelId':channel,'title':'TV LIVE 24 JAM','liveBroadcastContent':'live'},'status':{'embeddable':True,'privacyStatus':'public'},'liveStreamingDetails':{'actualStartTime':'2026-12-08T01:00:00Z'},'contentDetails':{'regionRestriction':{'blocked':['ID']}}}]}
+        for fn in (youtube_live,expanded_live):
+            with patch('update.api',side_effect=[search,videos]) as api:
+                result=fn(channel,r'TV LIVE 24 JAM')
+                self.assertIn('contentDetails',api.call_args.kwargs['part'])
+                self.assertEqual(result[0]['regionRestriction'],{'blocked':['ID']})
+
 if __name__=='__main__':unittest.main()
