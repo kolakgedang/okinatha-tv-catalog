@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "channels": [
+    {
+      "id": "rcti",
+      "name": "RCTI",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.rctiplus.com/tv/rcti"
+        }
+      ]
+    },
+    {
+      "id": "sctv",
+      "name": "SCTV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "indosiar",
+      "name": "Indosiar",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "mnctv",
+      "name": "MNCTV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.rctiplus.com/"
+        }
+      ]
+    },
+    {
+      "id": "gtv",
+      "name": "GTV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.rctiplus.com/"
+        }
+      ]
+    },
+    {
+      "id": "antv",
+      "name": "ANTV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "rtv",
+      "name": "RTV",
+      "category": "TV Nasional",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://rtvstream.rtv.co.id:4555/hls/rtv.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "mdtv",
+      "name": "MDTV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "moji",
+      "name": "Moji",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "vtv",
+      "name": "VTV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "tvri",
+      "name": "TVRI Nasional",
+      "category": "TV Nasional",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "tvriworld",
+      "name": "TVRI World",
+      "category": "TV Nasional",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "transtv",
+      "name": "Trans TV",
+      "category": "TV Nasional",
+      "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.transtv.co.id/live/stream-tv"
+        }
+      ]
+    },
+    {
+      "id": "trans7",
+      "name": "Trans7",
+      "category": "TV Nasional",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.trans7.co.id/live-streaming"
+        }
+      ]
+    },
+    {
+      "id": "kompas",
+      "name": "Kompas TV",
+      "category": "Berita Indonesia",
+      "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=DOOrIxw5xOw"
+        },
+        {
+          "type": "web",
+          "url": "https://www.kompas.tv/live"
+        }
+      ]
+    },
+    {
+      "id": "metro",
+      "name": "Metro TV",
+      "category": "Berita Indonesia",
+      "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; live dan embed belum diuji di perangkat.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=tiIOHgDI3Ow"
+        },
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=nfgnpM28xDA"
+        },
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "tvone",
+      "name": "tvOne",
+      "category": "Berita Indonesia",
+      "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; live dan embed belum diuji di perangkat.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=rQJoEpzKkNk"
+        },
+        {
+          "type": "web",
+          "url": "https://www.tvonenews.com/live"
+        }
+      ]
+    },
+    {
+      "id": "inews",
+      "name": "iNews",
+      "category": "Berita Indonesia",
+      "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; live dan embed belum diuji di perangkat.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=5IGEHUxFhiU"
+        },
+        {
+          "type": "web",
+          "url": "https://www.rctiplus.com/"
+        }
+      ]
+    },
+    {
+      "id": "cnnid",
+      "name": "CNN Indonesia",
+      "category": "Berita Indonesia",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=PDDOkUq33Sw"
+        },
+        {
+          "type": "web",
+          "url": "https://www.cnnindonesia.com/tv"
+        }
+      ]
+    },
+    {
+      "id": "cnbcid",
+      "name": "CNBC Indonesia",
+      "category": "Berita Indonesia",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.cnbcindonesia.com/tv"
+        }
+      ]
+    },
+    {
+      "id": "garuda",
+      "name": "Garuda TV",
+      "category": "Berita Indonesia",
+      "note": "Halaman penyedia; pilih channel bila diperlukan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "ntv",
+      "name": "Nusantara TV",
+      "category": "Berita Indonesia",
+      "note": "Halaman penyedia; pilih channel bila diperlukan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live"
+        }
+      ]
+    },
+    {
+      "id": "cnn",
+      "name": "CNN International",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://edition.cnn.com/watch"
+        }
+      ]
+    },
+    {
+      "id": "fox",
+      "name": "FOX News",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.foxnews.com/watch/live"
+        }
+      ]
+    },
+    {
+      "id": "foxbusiness",
+      "name": "FOX Business",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.foxnews.com/watch/live"
+        }
+      ]
+    },
+    {
+      "id": "bbc",
+      "name": "BBC News",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.bbc.com/news"
+        }
+      ]
+    },
+    {
+      "id": "aj",
+      "name": "Al Jazeera English",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=gCNeDWCI0vo"
+        },
+        {
+          "type": "web",
+          "url": "https://www.aljazeera.com/video/live/"
+        }
+      ]
+    },
+    {
+      "id": "cna",
+      "name": "CNA",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=-PWMxjBgr0k"
+        },
+        {
+          "type": "web",
+          "url": "https://www.channelnewsasia.com/watch"
+        }
+      ]
+    },
+    {
+      "id": "dw",
+      "name": "DW News",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=LuKwFajn37U"
+        },
+        {
+          "type": "web",
+          "url": "https://www.dw.com/en/live-tv/s-100825"
+        }
+      ]
+    },
+    {
+      "id": "nhk",
+      "name": "NHK World",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www3.nhk.or.jp/nhkworld/en/live_tv/"
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "name": "Sky News",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=53SxFKpbKDE"
+        },
+        {
+          "type": "web",
+          "url": "https://news.sky.com/watch-live"
+        }
+      ]
+    },
+    {
+      "id": "euronews",
+      "name": "Euronews",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=pykpO5kQJ98"
+        },
+        {
+          "type": "web",
+          "url": "https://www.euronews.com/live"
+        }
+      ]
+    },
+    {
+      "id": "abc",
+      "name": "ABC News Live",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=KQhNZQ_Uag8"
+        },
+        {
+          "type": "web",
+          "url": "https://abcnews.com/Live"
+        }
+      ]
+    },
+    {
+      "id": "cbs",
+      "name": "CBS News",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=I2KrEqsc4Y4"
+        },
+        {
+          "type": "web",
+          "url": "https://www.cbsnews.com/live/"
+        }
+      ]
+    },
+    {
+      "id": "nbc",
+      "name": "NBC News NOW",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=LsoZFvGNIfc"
+        },
+        {
+          "type": "web",
+          "url": "https://www.nbcnews.com/watch"
+        }
+      ]
+    },
+    {
+      "id": "bloomberg",
+      "name": "Bloomberg TV",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.bloomberg.com/live"
+        }
+      ]
+    },
+    {
+      "id": "trt",
+      "name": "TRT World",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=inJSphFFhaw"
+        },
+        {
+          "type": "web",
+          "url": "https://www.trtworld.com/live"
+        }
+      ]
+    },
+    {
+      "id": "livenow",
+      "name": "LiveNOW from FOX",
+      "category": "Internasional",
+      "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=C96oohpWBGw"
+        },
+        {
+          "type": "web",
+          "url": "https://www.livenowfox.com/live"
+        }
+      ]
+    },
+    {
+      "id": "france24",
+      "name": "France 24 English",
+      "category": "Internasional",
+      "note": "Kandidat HLS pada domain broadcaster; belum diuji pada perangkat. Kandidat YouTube resmi; status live dan embed perlu diuji.",
+      "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=HvZt-nh9sGg"
+        },
+        {
+          "type": "web",
+          "url": "https://www.france24.com/en/live"
+        }
+      ]
+    },
+    {
+      "id": "tvrisport",
+      "name": "TVRI Sport",
+      "category": "Olahraga",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "bein",
+      "name": "beIN Sports",
+      "category": "Olahraga",
+      "note": "Akses resmi; dapat membutuhkan langganan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.beinsports.com/"
+        }
+      ]
+    },
+    {
+      "id": "spotv",
+      "name": "SPOTV",
+      "category": "Olahraga",
+      "note": "Akses resmi; dapat membutuhkan langganan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.spotvnow.com/"
+        }
+      ]
+    },
+    {
+      "id": "tvrijateng",
+      "name": "TVRI Jawa Tengah",
+      "category": "TV Daerah",
+      "note": "Pilih channel daerah pada portal TVRI.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "tvrijatim",
+      "name": "TVRI Jawa Timur",
+      "category": "TV Daerah",
+      "note": "Pilih channel daerah pada portal TVRI.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "tvrijakarta",
+      "name": "TVRI Jakarta",
+      "category": "TV Daerah",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "tvriyogya",
+      "name": "TVRI Yogyakarta",
+      "category": "TV Daerah",
+      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "sources": [
+        {
+          "type": "hls",
+          "url": "https://ott-balancer.tvri.go.id/live/eds/Jogjakarta/hls/Jogjakarta.m3u8"
+        },
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "tvribali",
+      "name": "TVRI Bali",
+      "category": "TV Daerah",
+      "note": "Pilih channel daerah pada portal TVRI.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://klik.tvri.go.id/"
+        }
+      ]
+    },
+    {
+      "id": "ewtn",
+      "name": "EWTN",
+      "category": "Rohani",
+      "note": "Halaman resmi; siaran tergantung jadwal.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.ewtn.com/tv/watch-live"
+        }
+      ]
+    },
+    {
+      "id": "vatican",
+      "name": "Vatican News",
+      "category": "Rohani",
+      "note": "Halaman resmi; siaran tergantung jadwal.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vaticannews.va/"
+        }
+      ]
+    },
+    {
+      "id": "tvmu",
+      "name": "tvMu",
+      "category": "Rohani",
+      "note": "Halaman resmi; siaran tergantung jadwal.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://tvmu.tv/"
+        }
+      ]
+    }
+  ]
+}
