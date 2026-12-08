@@ -345,6 +345,11 @@
       "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
       "sources": [
         {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=-NabWfv-VdA",
+          "origin": "YouTube Data API"
+        },
+        {
           "type": "web",
           "url": "https://www.bbc.com/news"
         }
@@ -701,7 +706,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T12:14:16.700194+00:00",
+  "updated_at": "2026-12-08T14:44:35.384069+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
