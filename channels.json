@@ -206,11 +206,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=tiIOHgDI3Ow"
-        },
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=nfgnpM28xDA"
+          "url": "https://www.youtube.com/watch?v=tiIOHgDI3Ow",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -242,10 +239,6 @@
       "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; live dan embed belum diuji di perangkat.",
       "sources": [
         {
-          "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=5IGEHUxFhiU"
-        },
-        {
           "type": "web",
           "url": "https://www.rctiplus.com/"
         }
@@ -259,7 +252,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=PDDOkUq33Sw"
+          "url": "https://www.youtube.com/watch?v=jWfQVN-XKSg",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -297,6 +291,11 @@
       "category": "Berita Indonesia",
       "note": "Halaman penyedia; pilih channel bila diperlukan.",
       "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=nTVWUuQsXzE",
+          "origin": "YouTube Data API"
+        },
         {
           "type": "web",
           "url": "https://www.vidio.com/live"
@@ -357,6 +356,11 @@
       "category": "Internasional",
       "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
       "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=gCNeDWCI0vo",
+          "origin": "YouTube Data API"
+        },
         {
           "type": "web",
           "url": "https://www.aljazeera.com/video/live/"
@@ -500,6 +504,11 @@
       "category": "Internasional",
       "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
       "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=QB5BNdBFujE",
+          "origin": "YouTube Data API"
+        },
         {
           "type": "web",
           "url": "https://www.bloomberg.com/live"
@@ -692,7 +701,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T11:03:19.990000+00:00",
+  "updated_at": "2026-12-08T12:14:16.700194+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
