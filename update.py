@@ -20,11 +20,39 @@ def station_id(raw):
 YT={
  'kompas':('UC5BMIWZe9isJXLZZWPWvBlg',r'24\s*jam'),
  'tvone':('UCER4rvDnRBPr_ncYW4UCZjg',r'24\s*jam'),
- 'aj':('UCNye-wNBqNL5ZzHSJj3l8Bg',r'^(?:watch\s+)?al jazeera english\s*[-–|:]?\s*(?:live|livestream)(?:\s*[-–|:].*)?$|24\s*/\s*7'),
+ 'aj':('UCNye-wNBqNL5ZzHSJj3l8Bg',r'^[\s🔴●🟢]*(?:watch\s+)?al jazeera english\s*[-–|:]?\s*(?:live|livestream)(?:\s*[-–|:].*)?$|24\s*/\s*7'),
  'dw':('UCknLrEdhRCp1aegoMqRaCZg',r'dw news livestream|24\s*/\s*7'),
  'cna':('UC83jt4dlz1Gjl58fzQrrKZg',r'24\s*/\s*7|24.hour'),
  'france24':('UCQfwfsi5VrQ8yKZ-UWmAEFg',r'24\s*/\s*7|france 24 english.*live'),
 }
+
+# Additional official broadcaster accounts. Handles are resolved by the official API,
+# with a channel-title check; no search by display name or arbitrary uploader.
+EXTRA_YT = {
+ 'cnnid': ('UCKII0Ml9S5wneKbHswmUrIQ', r'CNN\s+Indonesia', r'(?:live\s+streaming\s+24\s*jam\s+CNN\s+Indonesia|CNN\s+Indonesia\s*[-–|:]?\s*live\s*(?:streaming\s*)?24\s*jam)'),
+ 'cnbcid': ('UCGN9JsnkvK05v2lnTI_-uGA', r'CNBC\s+Indonesia', r'(?:live\s+streaming\s+24\s*jam\s+CNBC\s+Indonesia|CNBC\s+Indonesia\s*[-–|:]?\s*live\s*(?:streaming\s*)?(?:24\s*jam|24\s*/\s*7)?)'),
+ 'inews': ('@officialinews', r'(?:official\s+)?iNews(?:\s+official)?', r'(?:iNews(?:\s+TV)?\s*[-–|:]?\s*live\s*streaming\s*24\s*jam|live\s*streaming\s*iNews(?:\s+TV)?\s*24\s*jam|live\s*streaming\s*24\s*jam\s*iNews(?:\s+TV)?)'),
+ 'metro': ('@metrotvnews', r'Metro\s*TV', r'(?:Metro\s*TV\s*[-–|:]?\s*live\s*streaming(?:\s*24\s*jam)?|live\s*streaming\s*24\s*jam\s*Metro\s*TV)'),
+ 'garuda': ('UCmXp0n4Oq8DGzjRZj3EvG4Q', r'Garuda\s*TV', r'(?:Garuda\s*TV\s*[-–|:]?\s*live\s*(?:streaming\s*)?24\s*jam|live\s*streaming\s*(?:24\s*jam\s*Garuda\s*TV|Garuda\s*TV\s*24\s*jam))'),
+ 'ntv': ('UCAMpZJJNQPZ6q7ZYKJV1igQ', r'(?:Nusantara\s*TV|NTV)', r'(?:Nusantara\s*TV\s*[-–|:]?\s*live\s*(?:streaming\s*)?24\s*jam|live\s*streaming\s*(?:24\s*jam\s*Nusantara\s*TV|Nusantara\s*TV\s*24\s*jam))'),
+ 'bloomberg': ('UCIALMKvObZNtJ6AmdCLP7Lg', r'Bloomberg\s+Television', r'(?:Bloomberg\s+(?:Business\s+News|Television|TV)\s*[-–|:]?\s*live(?:\s*[-–|:]\s*24\s*/\s*7)?|live\s*[-–|:]?\s*Bloomberg\s+(?:Television|TV))'),
+}
+def full_tv_pattern(name):
+    # Exact station name and explicit continuous stream; never match a show title.
+    return rf'(?:{name}\s*[-–|:]?\s*live\s*(?:streaming\s*)?24\s*jam|live\s*streaming\s*(?:24\s*jam\s*{name}|{name}\s*24\s*jam)|{name}\s*[-–|:]?\s*live\s*TV)'
+for _cid,_account,_title,_station in [
+    ('rcti','UCE9-bV_MCGgLnH7v4HSApDg',r'(?:Official\s+RCTI|RCTI\s+Official)',r'RCTI'),
+    ('sctv','@sctv_',r'SCTV(?:\s+.*)?',r'SCTV'),
+    ('indosiar','UCYqOeAXJm8yV9sJ8Ud3cR7A',r'Indosiar',r'Indosiar'),
+    ('mnctv','UC34xi8JB1AKSotPUKHywbaA',r'MNCTV\s+Official',r'MNC\s*TV'),
+    ('gtv','@officialgtvid',r'(?:GTV\s+Official|Official\s*GTV(?:\s*ID)?)',r'GTV'),
+    ('antv','UCD647QRWm5P34V34Aljt1cw',r'ANTV\s+Official',r'ANTV'),
+    ('rtv','UCsV-avwwNbEYj1n-50Yc3Ww',r'Rajawali\s+Televisi\s*[-–|:]?\s*Langit\s*RTV',r'RTV'),
+    ('transtv','@TRANSTVofficial',r'Trans\s*TV\s+Official',r'Trans\s*TV'),
+    ('trans7','UC24_Z2L-8Ki183AI9zJJzNQ',r'Trans\s*7\s+Official',r'Trans\s*7'),
+]:
+    EXTRA_YT[_cid]=(_account,_title,full_tv_pattern(_station))
+
 KEY=os.environ.get('YOUTUBE_API_KEY','').strip()
 MAX=8*1024*1024
 
@@ -118,6 +146,40 @@ def youtube_live(channel,pattern):
             out.append({'type':'youtube','url':'https://www.youtube.com/watch?v='+v['id'],'origin':'YouTube Data API'})
     return out[:3]
 
+def resolve_account(account, expected_title):
+    # Explicit account only. Reject unexpected title rather than risk mixing channels.
+    selector={'forHandle':account} if account.startswith('@') else {'id':account}
+    items=api('channels',part='snippet',**selector).get('items',[])
+    if len(items)!=1: raise ValueError('account not found or ambiguous')
+    item=items[0]; cid=item.get('id',''); title=item.get('snippet',{}).get('title','').strip()
+    if not re.fullmatch(r'UC[A-Za-z0-9_-]{22}',cid) or not re.fullmatch(expected_title,title,re.I):
+        raise ValueError('account identity mismatch')
+    if not account.startswith('@') and cid!=account: raise ValueError('account ID mismatch')
+    return cid
+
+def clean_live_title(title):
+    return title.strip().lstrip('🔴●🟢⚫️ ').strip()
+
+def expanded_live(channel,pattern,known_sources=()):
+    # Search the broadcaster's public live videos and recheck old IDs as a backup.
+    # Both paths must pass exact title, identity, public/live/embeddable verification.
+    found=api('search',part='snippet',channelId=channel,type='video',eventType='live',videoEmbeddable='true',maxResults=25).get('items',[])
+    ids=[i.get('id',{}).get('videoId','') for i in found if i.get('snippet',{}).get('channelId')==channel and re.fullmatch(pattern,clean_live_title(i.get('snippet',{}).get('title','')),re.I)]
+    for source in known_sources:
+        if source.get('type')!='youtube': continue
+        u=urllib.parse.urlsplit(source.get('url',''))
+        if u.hostname=='www.youtube.com' and u.path=='/watch':
+            ids.extend(urllib.parse.parse_qs(u.query).get('v',[]))
+    ids=list(dict.fromkeys(v for v in ids if re.fullmatch(r'[A-Za-z0-9_-]{11}',v)))[:50]
+    if not ids:return []
+    out=[]
+    for v in api('videos',part='snippet,status,liveStreamingDetails',id=','.join(ids)).get('items',[]):
+        sn=v.get('snippet',{}); st=v.get('status',{}); live=v.get('liveStreamingDetails',{})
+        if (v.get('id') in ids and sn.get('channelId')==channel and re.fullmatch(pattern,clean_live_title(sn.get('title','')),re.I)
+            and sn.get('liveBroadcastContent')=='live' and st.get('embeddable') is True and st.get('privacyStatus')=='public' and live.get('actualStartTime') and not live.get('actualEndTime')):
+            out.append({'type':'youtube','url':'https://www.youtube.com/watch?v='+v['id'],'origin':'YouTube Data API'})
+    return out[:3]
+
 def merge(base,previous,feeds,yt_updates,probe_fn):
     data=copy.deepcopy(base); prev={c['id']:c for c in previous['channels']}; pool={}
     official=set(feeds.get('atlas',[]))|set(feeds.get('nexonic',[]))
@@ -155,6 +217,15 @@ def main():
         for cid,(channel,pattern) in YT.items():
             try:yt[cid]=youtube_live(channel,pattern);print(cid,len(yt[cid]),'eligible live videos')
             except Exception as e: print(cid,'YouTube refresh failed:',type(e).__name__)
+        old_by={c['id']:c['sources'] for c in previous['channels']}
+        base_by={c['id']:c['sources'] for c in base['channels']}
+        for cid,(account,title,pattern) in EXTRA_YT.items():
+            try:
+                channel=resolve_account(account,title)
+                yt[cid]=expanded_live(channel,pattern,old_by.get(cid,[])+base_by.get(cid,[]))
+                print(cid,len(yt[cid]),'eligible live videos (expanded)')
+            except Exception as e:
+                print(cid,'YouTube refresh failed:',type(e).__name__)
     else:print('YouTube API key absent; keeping existing YouTube candidates')
     if not any(k in feeds for k in ('atlas','nexonic')) and not yt:raise SystemExit('No official feed or YouTube refresh succeeded; existing catalog retained')
     data,n,count=merge(base,previous,feeds,yt,probe)

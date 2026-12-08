@@ -1,6 +1,6 @@
 import json, unittest
 from unittest.mock import patch
-from update import parse_m3u, merge, safe_hls, youtube_live, atlas_candidates, station_id, ROOT
+from update import parse_m3u, merge, safe_hls, youtube_live, atlas_candidates, station_id, ROOT, EXTRA_YT, expanded_live, resolve_account, YT
 class Tests(unittest.TestCase):
     def test_filter(self):
         raw='''#EXTM3U
@@ -54,4 +54,24 @@ https://tv.example/world.m3u8
         base=json.loads((ROOT/'base.json').read_text());url='https://tv.example/a.m3u8';d,_,_=merge(base,base,{'atlas':[('tvri',url)]},{},lambda _:True)
         restored,_,_=merge(base,d,{}, {},lambda _:False)
         self.assertEqual(next(c for c in restored['channels'] if c['id']=='tvri')['sources'][0]['url'],url)
+    def test_expanded_targets(self):
+        base=json.loads((ROOT/'base.json').read_text()); ids={c['id'] for c in base['channels']}
+        self.assertTrue(set(EXTRA_YT)<=ids)
+        self.assertEqual(len(EXTRA_YT),16)
+        self.assertLessEqual(4*(len(EXTRA_YT)+len(YT)),100)
+    def test_account_identity(self):
+        cid='UC'+'a'*22
+        with patch('update.api',return_value={'items':[{'id':cid,'snippet':{'title':'Official iNews'}}]}):
+            self.assertEqual(resolve_account('@officialinews',EXTRA_YT['inews'][1]),cid)
+            with self.assertRaises(ValueError):resolve_account('@officialinews','Other TV')
+    def test_expanded_live_strict(self):
+        cid='UC'+'a'*22; valid='abcdefghijk'; event='12345678901'; old='ABCDEFGHIJK'
+        pattern=EXTRA_YT['metro'][2]
+        search={'items':[{'id':{'videoId':valid},'snippet':{'channelId':cid,'title':'🔴 METRO TV - LIVE STREAMING 24 JAM'}},{'id':{'videoId':event},'snippet':{'channelId':cid,'title':'LIVE STREAMING 24 JAM METRO TV - Special event'}}]}
+        def video(i,title,channel=cid):return {'id':i,'snippet':{'channelId':channel,'title':title,'liveBroadcastContent':'live'},'status':{'embeddable':True,'privacyStatus':'public'},'liveStreamingDetails':{'actualStartTime':'2026-12-08T01:00:00Z'}}
+        response={'items':[video(valid,'METRO TV - LIVE STREAMING 24 JAM'),video(event,'LIVE STREAMING 24 JAM METRO TV - Special event'),video(old,'METRO TV - LIVE STREAMING 24 JAM',channel='other')]}
+        with patch('update.api',side_effect=[search,response]):
+            self.assertEqual([s['url'] for s in expanded_live(cid,pattern,[{'type':'youtube','url':'https://www.youtube.com/watch?v='+old}])],['https://www.youtube.com/watch?v='+valid])
+        with patch('update.api',side_effect=[{'items':[]},{'items':[video(old,'METRO TV - LIVE STREAMING 24 JAM')]}]):
+            self.assertEqual(len(expanded_live(cid,pattern,[{'type':'youtube','url':'https://www.youtube.com/watch?v='+old}])),1)
 if __name__=='__main__':unittest.main()
