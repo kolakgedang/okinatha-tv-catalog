@@ -44,6 +44,8 @@ def safe_hls(url):
 
 def parse_m3u(raw,feed):
     if not raw.lstrip().startswith('#EXTM3U'): raise ValueError('not M3U')
+    # The verified feed's official entries omit x-tier; all community entries are explicitly labelled.
+    nexonic_verified = bool(re.search(r'x-nexonic-playlist="Nexonic Verified[^"]*"', raw.lstrip().splitlines()[0]))
     out=[]; attrs=None; blocked=False
     for line in raw.splitlines():
         line=line.strip()
@@ -54,37 +56,43 @@ def parse_m3u(raw,feed):
             if attrs is not None and not blocked:
                 cid=station_id(attrs.get('tvg-id',''))
                 tier=attrs.get('x-tier','').lower()
-                # Upstream marks community entries explicitly. Unknown tiers fail closed.
-                if cid and safe_hls(line) and (feed!='nexonic' or tier=='official'):
+                # Missing tier is official only in the documented Nexonic Verified feed.
+                allowed_tier = tier=='official' or (nexonic_verified and 'x-tier' not in attrs)
+                if cid and safe_hls(line) and (feed!='nexonic' or allowed_tier):
                     out.append((cid,line))
             attrs=None
     return out
 
 def atlas_candidates():
-    # The Atlas M3U uses its own UUIDs; its documented detail API accepts IPTV-org IDs.
+    # Search by name, then resolve the returned slug; verify the exact station/feed ID on detail.
+    # At most 2 requests per target to stay within the documented 120/minute budget.
+    names={c['id']:c['name'] for c in json.loads((ROOT/'base.json').read_text())['channels']}
+    def norm(text): return re.sub(r'[^a-z0-9]','',text.lower())
     def one(item):
         cid, aliases=item
-        results=set(); successful=False; failures=0
-        for alias in aliases:
-            endpoint='https://broadcastatlas.com/api/v1/channels/'+urllib.parse.quote(alias,safe='')
-            try:
-                doc=json.loads(get(endpoint))
-                if not isinstance(doc,dict): raise ValueError('invalid channel response')
-                successful=True
-                if station_id(doc.get('iptv_org_id') or '')!=cid or doc.get('type')!='television' or doc.get('official') is not True: continue
-                for stream in doc.get('where_to_watch',{}).get('streams',[]):
-                    url=stream.get('url','')
-                    if stream.get('official') is True and stream.get('media_type')=='hls' and stream.get('geo_blocked') is not True and safe_hls(url):
-                        results.add((cid,url))
-            except urllib.error.HTTPError as e:
-                if e.code==404: successful=True
-                else: failures+=1
-            except Exception: failures+=1
-        return results, successful, failures
+        name=names.get(cid)
+        if not name:return set(), 'missing', 0
+        search='https://broadcastatlas.com/api/v1/channels?'+urllib.parse.urlencode({'q':name,'type':'television','official':'1','limit':20})
+        try:
+            doc=json.loads(get(search))
+            if not isinstance(doc,dict) or not isinstance(doc.get('channels'),list): raise ValueError('invalid channel list')
+            matches=[x for x in doc['channels'] if isinstance(x,dict) and x.get('official') is True and norm(x.get('name') or '')==norm(name) and isinstance(x.get('id'),str)]
+            if len(matches)!=1:return set(), 'no exact match', 0
+            detail=json.loads(get('https://broadcastatlas.com/api/v1/channels/'+urllib.parse.quote(matches[0]['id'],safe='')))
+            if not isinstance(detail,dict): raise ValueError('invalid channel detail')
+            if station_id(detail.get('iptv_org_id') or '')!=cid or detail.get('type')!='television' or detail.get('official') is not True:return set(),'identity or official mismatch',0
+            streams=(detail.get('where_to_watch') or {}).get('streams',[])
+            results={(cid,st['url']) for st in streams if st.get('official') is True and st.get('media_type')=='hls' and st.get('geo_blocked') is not True and safe_hls(st.get('url',''))}
+            return results,'detail verified',0
+        except urllib.error.HTTPError as e:
+            return set(), 'HTTP '+str(e.code),1
+        except Exception as e:
+            return set(), type(e).__name__,1
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         rows=list(ex.map(one, IDS.items()))
-    if not any(ok for _,ok,_ in rows): raise ValueError('Atlas API unavailable')
-    print('Atlas API:',sum(ok for _,ok,_ in rows),'station lookups completed;',sum(n for _,_,n in rows),'request errors')
+    from collections import Counter
+    print('Atlas API outcomes:', dict(Counter(status for _,status,_ in rows)))
+    if not any(err==0 and status!='missing' for _,status,err in rows):raise ValueError('Atlas API unavailable')
     return sorted(set().union(*(r for r,_,_ in rows)))
 
 def probe(url):

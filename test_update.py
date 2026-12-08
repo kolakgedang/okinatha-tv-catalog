@@ -30,8 +30,14 @@ https://tv.example/world.m3u8
             {'url':'https://tv.example/ok.m3u8','official':True,'media_type':'hls','geo_blocked':False},
             {'url':'https://tv.example/blocked.m3u8','official':True,'media_type':'hls','geo_blocked':True},
             {'url':'https://tv.example/no.m3u8','official':False,'media_type':'hls'}]}}
-        with patch('update.IDS',{'tvri':['TVRI.id'],'tvriworld':['TVRIWorld.id']}), patch('update.get',return_value=json.dumps(doc)):
+        result={'channels':[{'id':'tvri-nasional-test','name':'TVRI Nasional','official':True}]}
+        other={'channels':[{'id':'tvri-world-test','name':'TVRI World','official':True}]}
+        with patch('update.IDS',{'tvri':['TVRI.id'],'tvriworld':['TVRIWorld.id']}), patch('update.get',side_effect=lambda url: json.dumps(other if 'q=TVRI+World' in url else result if '?' in url else doc)):
             self.assertEqual(atlas_candidates(),[('tvri','https://tv.example/ok.m3u8')])
+    def test_nexonic_verified_tier(self):
+        raw='#EXTM3U x-nexonic-playlist="Nexonic Verified (working in the last 48 h)"\n#EXTINF:-1 tvg-id="TVRI.id@HD",TVRI\nhttps://tv.example/official.m3u8\n#EXTINF:-1 tvg-id="TVRI.id@SD" x-tier="community",TVRI\nhttps://tv.example/community.m3u8\n#EXTINF:-1 tvg-id="TVRI.id@SD" x-tier="unknown",TVRI\nhttps://tv.example/unknown.m3u8\n'
+        self.assertEqual(parse_m3u(raw,'nexonic'),[('tvri','https://tv.example/official.m3u8')])
+        self.assertEqual(parse_m3u(raw.replace('Nexonic Verified (working in the last 48 h)','Unknown'),'nexonic'),[])
     def test_merge(self):
         base=json.loads((ROOT/'base.json').read_text()); a='https://tv.example/a.m3u8'; b='https://tv.example/b.m3u8'; c='https://tv.example/c.m3u8'
         d,n,count=merge(base,base,{'atlas':[('tvri',a),('tvri',b)],'iptvorg':[('fox',c),('tvri',a)]},{'kompas':[]},lambda url:url==a)
