@@ -1,21 +1,37 @@
 import json, unittest
 from unittest.mock import patch
-from update import parse_m3u, merge, safe_hls, youtube_live, ROOT
+from update import parse_m3u, merge, safe_hls, youtube_live, atlas_candidates, station_id, ROOT
 class Tests(unittest.TestCase):
     def test_filter(self):
         raw='''#EXTM3U
-#EXTINF:-1 tvg-id="TVRI.id",TVRI
+#EXTINF:-1 tvg-id="TVRI.id@SD" x-tier="official",TVRI
 https://tv.example/a.m3u8
 #EXTINF:-1 tvg-id="TVRI.id" x-tier="community",TVRI
 https://tv.example/b.m3u8
-#EXTINF:-1 tvg-id="TVRI.id",TVRI
+#EXTINF:-1 tvg-id="TVRI.id@SD" x-tier="official",TVRI
 #EXTVLCOPT:http-referrer=https://x.example
 https://tv.example/c.m3u8
-#EXTINF:-1 tvg-id="TVRIWorld.id",TVRI World
+#EXTINF:-1 tvg-id="TVRI.id@HD",TVRI
+https://tv.example/unknown.m3u8
+#EXTINF:-1 tvg-id="TVRI.id@Regional" x-tier="official",TVRI
+https://tv.example/regional.m3u8
+#EXTINF:-1 tvg-id="TVRIWorld.id@HD" x-tier="official",TVRI World
 https://tv.example/world.m3u8
 '''
         self.assertEqual(parse_m3u(raw,'nexonic'),[('tvri','https://tv.example/a.m3u8'),('tvriworld','https://tv.example/world.m3u8')])
         self.assertFalse(safe_hls('https://tv.example/a.m3u8?token=x'))
+    def test_feed_ids(self):
+        self.assertEqual(station_id('ANTV.id@SD'),'antv')
+        self.assertEqual(station_id('TVRIWorld.id@HD'),'tvriworld')
+        self.assertIsNone(station_id('TVRI.id@Regional'))
+        self.assertEqual(station_id('DW.de@English'),'dw')
+    def test_atlas_api(self):
+        doc={'type':'television','official':True,'iptv_org_id':'TVRI.id@HD','where_to_watch':{'streams':[
+            {'url':'https://tv.example/ok.m3u8','official':True,'media_type':'hls','geo_blocked':False},
+            {'url':'https://tv.example/blocked.m3u8','official':True,'media_type':'hls','geo_blocked':True},
+            {'url':'https://tv.example/no.m3u8','official':False,'media_type':'hls'}]}}
+        with patch('update.IDS',{'tvri':['TVRI.id'],'tvriworld':['TVRIWorld.id']}), patch('update.get',return_value=json.dumps(doc)):
+            self.assertEqual(atlas_candidates(),[('tvri','https://tv.example/ok.m3u8')])
     def test_merge(self):
         base=json.loads((ROOT/'base.json').read_text()); a='https://tv.example/a.m3u8'; b='https://tv.example/b.m3u8'; c='https://tv.example/c.m3u8'
         d,n,count=merge(base,base,{'atlas':[('tvri',a),('tvri',b)],'iptvorg':[('fox',c),('tvri',a)]},{'kompas':[]},lambda url:url==a)

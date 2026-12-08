@@ -1,5 +1,5 @@
 """Scheduled catalog aggregator. No video hosting, bypass, or account credentials."""
-import concurrent.futures, copy, json, os, pathlib, re, subprocess, urllib.parse, urllib.request
+import concurrent.futures, copy, json, os, pathlib, re, subprocess, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 ROOT=pathlib.Path(__file__).resolve().parent
 FEEDS={
@@ -10,7 +10,12 @@ FEEDS={
 # Explicit station/feed IDs only. Never match a similarly named channel by substring.
 IDS={
  'rcti':['RCTI.id'],'sctv':['SCTV.id'],'indosiar':['Indosiar.id'],'mnctv':['MNCTV.id'],'gtv':['GTV.id'],'antv':['ANTV.id'],'rtv':['RTV.id'],'mdtv':['MDTV.id'],'moji':['Moji.id'],'vtv':['VTV.id'],'tvri':['TVRI.id','TVRINasional.id'],'tvriworld':['TVRIWorld.id'],'transtv':['TransTV.id'],'trans7':['Trans7.id'],'kompas':['KompasTV.id'],'metro':['MetroTV.id'],'tvone':['tvOne.id'],'inews':['iNews.id'],'cnnid':['CNNIndonesia.id'],'cnbcid':['CNBCIndonesia.id'],'garuda':['GarudaTV.id'],'ntv':['NusantaraTV.id'],'cnn':['CNNInternational.us'],'fox':['FoxNewsChannel.us'],'foxbusiness':['FoxBusinessNetwork.us'],'bbc':['BBCNews.uk'],'aj':['AlJazeeraEnglish.qa'],'cna':['CNA.sg'],'dw':['DWEnglish.de','DWNews.de'],'nhk':['NHKWorldJapan.jp'],'sky':['SkyNews.uk'],'euronews':['EuronewsEnglish.fr'],'abc':['ABCNewsLive.us'],'cbs':['CBSNews.us'],'nbc':['NBCNewsNOW.us'],'bloomberg':['BloombergTV.us'],'trt':['TRTWorld.tr'],'livenow':['LiveNOWfromFOX.us'],'france24':['France24English.fr'],'tvrisport':['TVRISport.id'],'tvrijateng':['TVRIJawaTengah.id'],'tvrijatim':['TVRIJawaTimur.id'],'tvrijakarta':['TVRIJakarta.id'],'tvriyogya':['TVRIYogyakarta.id'],'tvribali':['TVRIBali.id'],'ewtn':['EWTN.us'],'tvmu':['tvMu.id']}
+# Feed variants describing quality only are equivalent; regional/language feeds are not.
+IDS['dw'].append('DW.de@English')
 LOOKUP={v.lower():k for k,vals in IDS.items() for v in vals}
+def station_id(raw):
+    return LOOKUP.get(re.sub(r'@(?:SD|HD|FHD|UHD|4K|8K)$','',raw.strip(),flags=re.I).lower())
+
 # Verified broadcaster channel IDs; strict title selection avoids substituting clips/events for the TV feed.
 YT={
  'kompas':('UC5BMIWZe9isJXLZZWPWvBlg',r'24\s*jam'),
@@ -47,13 +52,40 @@ def parse_m3u(raw,feed):
         elif line.startswith(('#EXTVLCOPT','#KODIPROP','#EXTHTTP')): blocked=True
         elif line and not line.startswith('#'):
             if attrs is not None and not blocked:
-                cid=LOOKUP.get(attrs.get('tvg-id','').lower())
+                cid=station_id(attrs.get('tvg-id',''))
                 tier=attrs.get('x-tier','').lower()
                 # Upstream marks community entries explicitly. Unknown tiers fail closed.
-                if cid and safe_hls(line) and (feed!='nexonic' or tier in ('','official')):
+                if cid and safe_hls(line) and (feed!='nexonic' or tier=='official'):
                     out.append((cid,line))
             attrs=None
     return out
+
+def atlas_candidates():
+    # The Atlas M3U uses its own UUIDs; its documented detail API accepts IPTV-org IDs.
+    def one(item):
+        cid, aliases=item
+        results=set(); successful=False; failures=0
+        for alias in aliases:
+            endpoint='https://broadcastatlas.com/api/v1/channels/'+urllib.parse.quote(alias,safe='')
+            try:
+                doc=json.loads(get(endpoint))
+                if not isinstance(doc,dict): raise ValueError('invalid channel response')
+                successful=True
+                if station_id(doc.get('iptv_org_id') or '')!=cid or doc.get('type')!='television' or doc.get('official') is not True: continue
+                for stream in doc.get('where_to_watch',{}).get('streams',[]):
+                    url=stream.get('url','')
+                    if stream.get('official') is True and stream.get('media_type')=='hls' and stream.get('geo_blocked') is not True and safe_hls(url):
+                        results.add((cid,url))
+            except urllib.error.HTTPError as e:
+                if e.code==404: successful=True
+                else: failures+=1
+            except Exception: failures+=1
+        return results, successful, failures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        rows=list(ex.map(one, IDS.items()))
+    if not any(ok for _,ok,_ in rows): raise ValueError('Atlas API unavailable')
+    print('Atlas API:',sum(ok for _,ok,_ in rows),'station lookups completed;',sum(n for _,_,n in rows),'request errors')
+    return sorted(set().union(*(r for r,_,_ in rows)))
 
 def probe(url):
     # Read real video packets, not only HTTP 200. No secrets passed to media subprocess.
@@ -108,7 +140,7 @@ def main():
     base=json.loads((ROOT/'base.json').read_text()); previous=json.loads((ROOT/'channels.json').read_text()); feeds={}
     for k,u in FEEDS.items():
         try:
-            feeds[k]=parse_m3u(get(u),k); print(k, len(feeds[k]),'matched candidates')
+            feeds[k]=atlas_candidates() if k=='atlas' else parse_m3u(get(u),k); print(k, len(feeds[k]),'matched candidates')
         except Exception as e:print(k,'unavailable:',type(e).__name__)
     yt={}
     if KEY:
