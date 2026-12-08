@@ -404,6 +404,11 @@
       "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8",
+          "origin": "nexonic"
+        },
+        {
           "type": "web",
           "url": "https://www3.nhk.or.jp/nhkworld/en/live_tv/"
         }
@@ -686,7 +691,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T10:17:34.139037+00:00",
-  "runner_verified_channels": 0,
-  "runner_verified_sources": 0
+  "updated_at": "2026-12-08T10:39:04.970396+00:00",
+  "runner_verified_channels": 1,
+  "runner_verified_sources": 1
 }
