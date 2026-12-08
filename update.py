@@ -53,6 +53,7 @@ for _cid,_account,_title,_station in [
 ]:
     EXTRA_YT[_cid]=(_account,_title,full_tv_pattern(_station))
 
+EXTRA_YT.update({'sctv': ('UC_vsErcsq56hOscPHkG-aVw', '(?:Surya Citra Televisi [(]SCTV[)]|SCTV|SCTV Official)', '(?:SCTV\\s*[-–|:]?\\s*live\\s*(?:streaming\\s*)?24\\s*jam|live\\s*streaming\\s*(?:24\\s*jam\\s*SCTV|SCTV\\s*24\\s*jam)|SCTV\\s*[-–|:]?\\s*live\\s*TV)'), 'antv': ('UCD647QRWm5P34V34Aljt1cw', '(?:ANTV Official|Official ANTV|ANTV)', '(?:ANTV\\s*[-–|:]?\\s*live\\s*(?:streaming\\s*)?24\\s*jam|live\\s*streaming\\s*(?:24\\s*jam\\s*ANTV|ANTV\\s*24\\s*jam)|ANTV\\s*[-–|:]?\\s*live\\s*TV)'), 'bbc': ('UC16niRr50-MSBwiO3YDb3RA', 'BBC News', '(?:Watch )?BBC News(?: Live)?'), 'tvriworld': ('UCR2p5aYh29pVfgh2xvtq8Nw', 'TVRI World', '(?:Live Streaming TVRI World|TVRI World Live(?: Streaming)?)')})
 KEY=os.environ.get('YOUTUBE_API_KEY','').strip()
 MAX=8*1024*1024
 

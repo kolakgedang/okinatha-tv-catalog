@@ -57,7 +57,7 @@ https://tv.example/world.m3u8
     def test_expanded_targets(self):
         base=json.loads((ROOT/'base.json').read_text()); ids={c['id'] for c in base['channels']}
         self.assertTrue(set(EXTRA_YT)<=ids)
-        self.assertEqual(len(EXTRA_YT),16)
+        self.assertEqual(len(EXTRA_YT),18)
         self.assertLessEqual(4*(len(EXTRA_YT)+len(YT)),100)
     def test_account_identity(self):
         cid='UC'+'a'*22
