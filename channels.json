@@ -189,7 +189,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=DOOrIxw5xOw"
+          "url": "https://www.youtube.com/watch?v=DOOrIxw5xOw",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -225,7 +226,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=rQJoEpzKkNk"
+          "url": "https://www.youtube.com/watch?v=rQJoEpzKkNk",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -356,10 +358,6 @@
       "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu. Kandidat YouTube resmi; status live dan embed perlu diuji.",
       "sources": [
         {
-          "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=gCNeDWCI0vo"
-        },
-        {
           "type": "web",
           "url": "https://www.aljazeera.com/video/live/"
         }
@@ -373,7 +371,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=-PWMxjBgr0k"
+          "url": "https://www.youtube.com/watch?v=-PWMxjBgr0k",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -389,7 +388,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=LuKwFajn37U"
+          "url": "https://www.youtube.com/watch?v=LuKwFajn37U",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -546,7 +546,8 @@
       "sources": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=HvZt-nh9sGg"
+          "url": "https://www.youtube.com/watch?v=HvZt-nh9sGg",
+          "origin": "YouTube Data API"
         },
         {
           "type": "web",
@@ -691,7 +692,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T10:39:04.970396+00:00",
+  "updated_at": "2026-12-08T11:03:19.990000+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
