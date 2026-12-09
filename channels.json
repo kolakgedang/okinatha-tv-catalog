@@ -133,6 +133,10 @@
       "sources": [
         {
           "type": "hls",
+          "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional-avc1_500000=10003-mp4a_64000_eng=20003.m3u8"
+        },
+        {
+          "type": "hls",
           "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8"
         },
         {
@@ -279,6 +283,10 @@
       "category": "Berita Indonesia",
       "note": "Halaman penyedia; pilih channel bila diperlukan.",
       "sources": [
+        {
+          "type": "hls",
+          "url": "https://tvstreamcast.com/garudatv.m3u8"
+        },
         {
           "type": "web",
           "url": "https://www.vidio.com/live"
@@ -716,13 +724,17 @@
       "note": "Halaman resmi; siaran tergantung jadwal.",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://e.siar.us/live/tvmu.m3u8"
+        },
+        {
           "type": "web",
           "url": "https://tvmu.tv/"
         }
       ]
     }
   ],
-  "updated_at": "2026-12-09T01:39:20.664809+00:00",
+  "updated_at": "2026-12-09T09:10:03.115230+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
