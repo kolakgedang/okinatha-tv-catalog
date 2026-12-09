@@ -656,6 +656,10 @@
       "note": "Halaman resmi; siaran tergantung jadwal.",
       "sources": [
         {
+          "type": "hls",
+          "url": "https://cdn3.wowza.com/1/QmVNUVhTNTZSS3Uz/YWQ0aHpi/hls/live/playlist.m3u8"
+        },
+        {
           "type": "web",
           "url": "https://www.ewtn.com/tv/watch-live"
         }
