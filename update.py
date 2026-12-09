@@ -208,6 +208,7 @@ def merge(base,previous,feeds,yt_updates,probe_fn):
         good=list(ex.map(lambda item:probe_fn(item[1]),candidates))
     verified={}
     for (cid,url,origin),ok in zip(candidates,good):
+        print('IPTV candidate:',cid,origin,'PASS' if ok else 'FAIL')
         if ok:verified.setdefault(cid,[]).append({'type':'hls','url':url,'origin':origin})
     for c in data['channels']:
         cid=c['id']; old=prev.get(cid,{}).get('sources',[])
@@ -226,6 +227,54 @@ def merge(base,previous,feeds,yt_updates,probe_fn):
         c['sources']=combined[:12]
     return data, len(verified), sum(len(v) for v in verified.values())
 
+def search_due(index, hour):
+    return index % 4 == hour // 6
+
+def known_video_ids(sources):
+    ids=[]
+    for source in sources:
+        if source.get('type')!='youtube':
+            continue
+        u=urllib.parse.urlsplit(source.get('url',''))
+        if u.hostname=='www.youtube.com' and u.path=='/watch':
+            ids.extend(urllib.parse.parse_qs(u.query).get('v',[]))
+    return list(dict.fromkeys(v for v in ids if re.fullmatch(r'[A-Za-z0-9_-]{11}',v)))[:50]
+
+def recheck_known(channel,pattern,sources,strict=False):
+    ids=known_video_ids(sources)
+    if not ids:
+        return []
+    out=[]
+    for v in api('videos',part='snippet,status,liveStreamingDetails,contentDetails',id=','.join(ids)).get('items',[]):
+        sn=v.get('snippet',{})
+        st=v.get('status',{})
+        live=v.get('liveStreamingDetails',{})
+        title=clean_live_title(sn.get('title',''))
+        match=re.fullmatch if strict else re.search
+        if (v.get('id') in ids
+            and sn.get('channelId')==channel
+            and match(pattern,title,re.I)
+            and sn.get('liveBroadcastContent')=='live'
+            and st.get('embeddable') is True
+            and st.get('privacyStatus')=='public'
+            and live.get('actualStartTime')
+            and not live.get('actualEndTime')):
+            out.append(youtube_source(v))
+    return rank_youtube(out)
+
+def api_error(e):
+    code=getattr(e,'code',None)
+    reason=''
+    if code and hasattr(e,'read'):
+        try:
+            body=json.loads(e.read())
+            reason=body['error']['errors'][0]['reason']
+            if not re.fullmatch(r'[A-Za-z0-9_]+',reason):
+                reason=''
+        except Exception:
+            pass
+    return ' '.join(str(x) for x in (type(e).__name__,code,reason) if x)
+
 def main():
     base=json.loads((ROOT/'base.json').read_text()); previous=json.loads((ROOT/'channels.json').read_text()); feeds={}
     for k,u in FEEDS.items():
@@ -234,18 +283,41 @@ def main():
         except Exception as e:print(k,'unavailable:',type(e).__name__)
     yt={}
     if KEY:
-        for cid,(channel,pattern) in YT.items():
-            try:yt[cid]=youtube_live(channel,pattern);print(cid,sum(region_ok(s) for s in yt[cid]),'eligible live videos',sum(not region_ok(s) for s in yt[cid]),'regional only')
-            except Exception as e: print(cid,'YouTube refresh failed:',type(e).__name__)
         old_by={c['id']:c['sources']+c.get('regional_sources',[]) for c in previous['channels']}
         base_by={c['id']:c['sources'] for c in base['channels']}
-        for cid,(account,title,pattern) in EXTRA_YT.items():
+        targets=[(cid,a,None,p,False) for cid,(a,p) in YT.items()]
+        targets.extend((cid,a,t,p,True) for cid,(a,t,p) in EXTRA_YT.items())
+        hour=datetime.now(timezone.utc).hour
+        searches=0
+        for index,(cid,account,title,pattern,strict) in enumerate(targets):
+            known=old_by.get(cid,[])+base_by.get(cid,[])
+            due=search_due(index,hour)
+            if not known_video_ids(known) and not due:
+                print(cid,'search deferred')
+                continue
             try:
-                channel=resolve_account(account,title)
-                yt[cid]=expanded_live(channel,pattern,old_by.get(cid,[])+base_by.get(cid,[]))
-                print(cid,sum(region_ok(s) for s in yt[cid]),'eligible live videos (expanded)',sum(not region_ok(s) for s in yt[cid]),'regional only')
+                channel=resolve_account(account,title) if strict else account
+                checked=recheck_known(channel,pattern,known,strict)
+                if known_video_ids(known):
+                    yt[cid]=checked
+                if any(region_ok(x) for x in checked):
+                    yt[cid]=checked
+                    mode='cached video rechecked'
+                elif due and searches<6:
+                    searches+=1
+                    fresh=expanded_live(channel,pattern,known) if strict else youtube_live(channel,pattern)
+                    unique={x['url']:x for x in checked+fresh}
+                    yt[cid]=rank_youtube(list(unique.values()))
+                    mode='new search'
+                else:
+                    if known_video_ids(known):
+                        yt[cid]=checked
+                    mode='search deferred'
+                result=yt.get(cid,[])
+                print(cid,sum(region_ok(x) for x in result),'eligible live videos',sum(not region_ok(x) for x in result),'regional only',mode)
             except Exception as e:
-                print(cid,'YouTube refresh failed:',type(e).__name__)
+                print(cid,'YouTube refresh failed:',api_error(e))
+        print('YouTube new searches:',searches,'/ 6')
     else:print('YouTube API key absent; keeping existing YouTube candidates')
     if not any(k in feeds for k in ('atlas','nexonic')) and not yt:raise SystemExit('No official feed or YouTube refresh succeeded; existing catalog retained')
     data,n,count=merge(base,previous,feeds,yt,probe)
