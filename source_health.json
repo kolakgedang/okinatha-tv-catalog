@@ -1,0 +1,136 @@
+{
+  "dw:061efe192828a474f43238e05a1ac9f309237b0cc8ba50473f40b0c704562fc1": {
+    "channel": "dw",
+    "failures": 1,
+    "feeds": [
+      "nexonic"
+    ],
+    "last_checked": 1796864626,
+    "last_seen": 1796864626,
+    "status": "fail"
+  },
+  "euronews:4a962f258a3c1be92ed3fc0ca674072ec8c8d749ffe5c30d22750a872846a74f": {
+    "channel": "euronews",
+    "failures": 1,
+    "feeds": [
+      "nexonic"
+    ],
+    "last_checked": 1796864626,
+    "last_seen": 1796864626,
+    "status": "fail"
+  },
+  "garuda:851ea821dc53dd1da988cac889268d4cbb9e50597319ac1c3ec73e9ebe58a9c7": {
+    "channel": "garuda",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "mdtv:61a922d423588f33ad16a6fa92c1109d2d5d740a906875fffdc4ec629a910f2f": {
+    "channel": "mdtv",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "metro:7c22166dd0cac73f67ecc64e2fcc4a2c05fecaec130c62b647891d493286b843": {
+    "channel": "metro",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "moji:f2c7b41c42feb57e7c2ef2a3e1bc3ec5cad6317404162934063b15b138d92ac4": {
+    "channel": "moji",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "nhk:789a65761c5dd6d996ce292b3f92f60cd8ead38b7cee1f798a0369600bc2c86d": {
+    "channel": "nhk",
+    "failures": 0,
+    "feeds": [
+      "nexonic"
+    ],
+    "last_checked": 1796864626,
+    "last_seen": 1796864626,
+    "last_success": 1796864626,
+    "status": "pass"
+  },
+  "ntv:eace90fee8e99c9f54e3d7bba522a889df5140b713fb59e14746decc321cb8fd": {
+    "channel": "ntv",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "trans7:6098c2735e8d9afc3b5c89e8ace3b55e3f9d17a71cbda8850cf411c561472f5f": {
+    "channel": "trans7",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "transtv:8e0a13b759895dd29332a3bdc163610c9eae38253c97fd86d591ef3f11f5a66d": {
+    "channel": "transtv",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "trt:b52b1e2dfa4f9f69214a96cbb7f175757f47f817c1e1c7e7919a35dc3512740a": {
+    "channel": "trt",
+    "failures": 1,
+    "feeds": [
+      "nexonic"
+    ],
+    "last_checked": 1796864626,
+    "last_seen": 1796864626,
+    "status": "fail"
+  },
+  "tvmu:038b0afad3113f51a3918163fcbac277aede9def86d4e6c9acd57a5a6e20bb90": {
+    "channel": "tvmu",
+    "failures": 0,
+    "feeds": [
+      "iptvorg"
+    ],
+    "last_seen": 1796864626,
+    "status": "review_required"
+  },
+  "tvri:a54bb5e4f00d538dee98c38ad1b7817d99a7a673778867ea34b2da53b2a7ad88": {
+    "channel": "tvri",
+    "failures": 1,
+    "feeds": [
+      "nexonic"
+    ],
+    "last_checked": 1796864626,
+    "last_seen": 1796864626,
+    "status": "fail"
+  },
+  "tvriworld:d234ad66295fe424c98c1e44dbd66dc5d885841e0b592e8a01ef7d6e26a816c8": {
+    "channel": "tvriworld",
+    "failures": 1,
+    "feeds": [
+      "iptvorg",
+      "nexonic"
+    ],
+    "last_checked": 1796864626,
+    "last_seen": 1796864626,
+    "status": "fail"
+  }
+}
