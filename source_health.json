@@ -28,6 +28,20 @@
     "last_seen": 1796864626,
     "status": "review_required"
   },
+  "indosiar:3df6fc9fe471d6fea92acfdde46d00b3a2d224eab33e427a16b3e66ebcb5bd17": {
+    "channel": "indosiar",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "HTTP 403",
+    "status": "review_required"
+  },
+  "indosiar:6ea688ff235ff7454f3948f6b36c23acef52557655ec339c6e14afdece289ecf": {
+    "channel": "indosiar",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "DNS",
+    "status": "review_required"
+  },
   "mdtv:61a922d423588f33ad16a6fa92c1109d2d5d740a906875fffdc4ec629a910f2f": {
     "channel": "mdtv",
     "failures": 0,
@@ -75,6 +89,34 @@
     "last_seen": 1796864626,
     "status": "review_required"
   },
+  "rcti:78045420d454d0b4f4f1aa3b097052665efb522e5599ce37e9bd1f4b746b05e8": {
+    "channel": "rcti",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "DNS",
+    "status": "review_required"
+  },
+  "rcti:874ac00235b0ddfc0623bf4169d22abfd1270532c2cb0ae7a499fc19c843e6ac": {
+    "channel": "rcti",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "DNS",
+    "status": "review_required"
+  },
+  "sctv:cb37f11b071e6172e839b4d1ffd77407f684d8344d00436b42388a7d2d424a39": {
+    "channel": "sctv",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "HTTP 403",
+    "status": "review_required"
+  },
+  "sctv:d9e9bed5ed5fffc419e4573f7822ca1e9f420adae7e00040baf6b8eb4ccb14a7": {
+    "channel": "sctv",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "DNS",
+    "status": "review_required"
+  },
   "trans7:6098c2735e8d9afc3b5c89e8ace3b55e3f9d17a71cbda8850cf411c561472f5f": {
     "channel": "trans7",
     "failures": 0,
@@ -82,6 +124,14 @@
       "iptvorg"
     ],
     "last_seen": 1796864626,
+    "manual_observation": "Invalid HLS",
+    "status": "review_required"
+  },
+  "trans7:73c0a107845eee7a53f08bab1ed1df5876db830402cb85f6e737b74915642835": {
+    "channel": "trans7",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "Connection failed",
     "status": "review_required"
   },
   "transtv:8e0a13b759895dd29332a3bdc163610c9eae38253c97fd86d591ef3f11f5a66d": {
@@ -91,6 +141,14 @@
       "iptvorg"
     ],
     "last_seen": 1796864626,
+    "manual_observation": "Invalid HLS",
+    "status": "review_required"
+  },
+  "transtv:d9891a6f3eb765f33439239c77d62462c106c7cc6ba2a6f37f2118acd9d548d8": {
+    "channel": "transtv",
+    "failures": 0,
+    "feeds": [],
+    "manual_observation": "Connection failed",
     "status": "review_required"
   },
   "trt:b52b1e2dfa4f9f69214a96cbb7f175757f47f817c1e1c7e7919a35dc3512740a": {

@@ -54,6 +54,28 @@ def prepare(feeds, previous, path, get, parse,
             if cid in PRIORITY:
                 counts[cid] += 1
 
+    reviewed=set()
+    for items in discovered.values():
+        for cid,url in items:
+            if cid not in PRIORITY:
+                continue
+            k=key(cid,url)
+            if k in reviewed:
+                continue
+            reviewed.add(k)
+            entry=history[k]
+            if k in approved.get(url,set()):
+                continue
+            if entry.get('review_reported'):
+                continue
+            if entry.get('manual_observation'):
+                print('Known manual failure:',cid,
+                      entry['manual_observation'])
+            else:
+                print('Review candidate:',cid,
+                      entry['feeds'],k[-12:])
+            entry['review_reported']=True
+
     for cid, count in sorted(counts.items()):
         print('Priority discovery:', cid, count,
               'feed matches')
