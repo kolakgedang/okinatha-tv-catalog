@@ -320,7 +320,12 @@ def main():
         print('YouTube new searches:',searches,'/ 6')
     else:print('YouTube API key absent; keeping existing YouTube candidates')
     if not any(k in feeds for k in ('atlas','nexonic')) and not yt:raise SystemExit('No official feed or YouTube refresh succeeded; existing catalog retained')
-    data,n,count=merge(base,previous,feeds,yt,probe)
+    from source_health import prepare
+    tracked_probe,save_health=prepare(
+        feeds,previous,ROOT/'source_health.json',
+        get,parse_m3u,FEEDS['atlas'],probe)
+    data,n,count=merge(base,previous,feeds,yt,tracked_probe)
+    save_health()
     data['updated_at']=datetime.now(timezone.utc).isoformat();data['runner_verified_channels']=n;data['runner_verified_sources']=count
     # Atomic replacement, and keep original station IDs / portal options.
     assert len(data['channels'])==len(base['channels']) and all(c['sources'] for c in data['channels'])
