@@ -241,7 +241,7 @@
       "id": "inews",
       "name": "iNews",
       "category": "Berita Indonesia",
-      "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; live dan embed belum diuji di perangkat.",
+      "note": "YouTube resmi iNews; akses dapat dibatasi berdasarkan wilayah. Portal resmi sebagai cadangan.",
       "sources": [
         {
           "type": "youtube",
@@ -250,6 +250,10 @@
         {
           "type": "web",
           "url": "https://www.rctiplus.com/"
+        },
+        {
+          "type": "web",
+          "url": "https://tv.inews.id/streaming"
         }
       ]
     },

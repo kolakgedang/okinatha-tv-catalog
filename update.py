@@ -291,6 +291,11 @@ def main():
         searches=0
         for index,(cid,account,title,pattern,strict) in enumerate(targets):
             known=old_by.get(cid,[])+base_by.get(cid,[])
+            if cid=='inews':
+                known=known+[{
+                    'type':'youtube',
+                    'url':'https://www.youtube.com/watch?v=EvW79xg88xc'
+                }]
             due=search_due(index,hour)
             if not known_video_ids(known) and not due:
                 print(cid,'search deferred')
