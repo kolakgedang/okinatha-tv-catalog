@@ -41,7 +41,7 @@ https://tv.example/world.m3u8
     def test_merge(self):
         base=json.loads((ROOT/'base.json').read_text()); a='https://tv.example/a.m3u8'; b='https://tv.example/b.m3u8'; c='https://tv.example/c.m3u8'
         d,n,count=merge(base,base,{'atlas':[('tvri',a),('tvri',b)],'iptvorg':[('fox',c),('tvri',a)]},{'kompas':[]},lambda url:url==a)
-        by={x['id']:x for x in d['channels']};self.assertEqual((n,count),(1,1));self.assertEqual(by['tvri']['sources'][0]['url'],a);self.assertNotIn(b,[x['url'] for x in by['tvri']['sources']]);self.assertNotIn(c,[x['url'] for x in by['fox']['sources']]);self.assertFalse(any(x['type']=='youtube' for x in by['kompas']['sources']));self.assertEqual(len(by),50)
+        by={x['id']:x for x in d['channels']};self.assertEqual((n,count),(1,1));self.assertEqual(by['tvri']['sources'][0]['url'],a);self.assertNotIn(b,[x['url'] for x in by['tvri']['sources']]);self.assertNotIn(c,[x['url'] for x in by['fox']['sources']]);self.assertFalse(any(x['type']=='youtube' for x in by['kompas']['sources']));self.assertEqual(len(by),51)
     def test_youtube(self):
         channel='official-channel'; live_id='abcdefghijk'; clip_id='12345678901'
         search={'items':[{'id':{'videoId':live_id},'snippet':{'channelId':channel,'title':'TV LIVE 24 JAM'}},{'id':{'videoId':clip_id},'snippet':{'channelId':channel,'title':'Breaking news event'}}]}
@@ -57,7 +57,7 @@ https://tv.example/world.m3u8
     def test_expanded_targets(self):
         base=json.loads((ROOT/'base.json').read_text()); ids={c['id'] for c in base['channels']}
         self.assertTrue(set(EXTRA_YT)<=ids)
-        self.assertEqual(len(EXTRA_YT),18)
+        self.assertEqual(len(EXTRA_YT),19)
         self.assertLessEqual(4*(len(EXTRA_YT)+len(YT)),100)
     def test_account_identity(self):
         cid='UC'+'a'*22

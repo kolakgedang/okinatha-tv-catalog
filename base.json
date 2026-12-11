@@ -704,6 +704,18 @@
           "url": "https://tvmu.tv/"
         }
       ]
+    },
+    {
+      "id": "btv",
+      "name": "BTV",
+      "category": "Berita Indonesia",
+      "note": "Portal resmi dan discovery YouTube BTV.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.beritasatu.com/btv-live-streaming"
+        }
+      ]
     }
   ]
 }
