@@ -282,6 +282,12 @@ def api_error(e):
             pass
     return ' '.join(str(x) for x in (type(e).__name__,code,reason) if x)
 
+EXTRA_YT['cnnheadlines']=(
+    'UCupvZG-5ko_eiXAupbDfxWw',
+    'CNN',
+    r'CNN\s+Headlines\s*:\s*24\s*/\s*7\s+Live\s+News'
+)
+
 def main():
     base=json.loads((ROOT/'base.json').read_text()); previous=json.loads((ROOT/'channels.json').read_text()); feeds={}
     for k,u in FEEDS.items():
@@ -296,8 +302,15 @@ def main():
         targets.extend((cid,a,t,p,True) for cid,(a,t,p) in EXTRA_YT.items())
         hour=datetime.now(timezone.utc).hour
         searches=0
-        for index,(cid,account,title,pattern,strict) in enumerate(targets):
+        ordered=list(enumerate(targets))
+        shift=datetime.now(timezone.utc).date().toordinal()%len(ordered)
+        for index,(cid,account,title,pattern,strict) in ordered[shift:]+ordered[:shift]:
             known=old_by.get(cid,[])+base_by.get(cid,[])
+            if cid=='cnnheadlines':
+                known=known+[{
+                    'type':'youtube',
+                    'url':'https://www.youtube.com/watch?v=GotlA1KKWoo'
+                }]
             if cid=='inews':
                 known=known+[{
                     'type':'youtube',

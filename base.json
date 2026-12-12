@@ -716,6 +716,18 @@
           "url": "https://www.beritasatu.com/btv-live-streaming"
         }
       ]
+    },
+    {
+      "id": "cnnheadlines",
+      "name": "CNN Headlines",
+      "category": "Internasional",
+      "note": "Official CNN 24/7 Live News",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.youtube.com/@CNN/streams"
+        }
+      ]
     }
   ]
 }
