@@ -168,6 +168,10 @@
       "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
       "sources": [
         {
+          "type": "embed",
+          "url": "https://20.detik.com/watch/livestreaming-transtv?smartautoplay=true"
+        },
+        {
           "type": "web",
           "url": "https://www.transtv.co.id/live/stream-tv"
         }
@@ -179,6 +183,10 @@
       "category": "TV Nasional",
       "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
       "sources": [
+        {
+          "type": "embed",
+          "url": "https://20.detik.com/watch/livestreaming-trans7?smartautoplay=true"
+        },
         {
           "type": "web",
           "url": "https://www.trans7.co.id/live-streaming"
@@ -208,6 +216,11 @@
       "category": "Berita Indonesia",
       "note": "Halaman penyedia; pilih channel bila diperlukan. Kandidat YouTube resmi; live dan embed belum diuji di perangkat.",
       "sources": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=tiIOHgDI3Ow",
+          "origin": "YouTube Data API"
+        },
         {
           "type": "web",
           "url": "https://www.vidio.com/live"
@@ -759,7 +772,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-11T07:46:57.524112+00:00",
+  "updated_at": "2026-12-11T15:24:06.184987+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
