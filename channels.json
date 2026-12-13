@@ -21,6 +21,10 @@
       "sources": [
         {
           "type": "web",
+          "url": "https://www.vidio.com/live/204-sctv-tv-stream"
+        },
+        {
+          "type": "web",
           "url": "https://www.vidio.com/live"
         }
       ]
@@ -31,6 +35,10 @@
       "category": "TV Nasional",
       "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
       "sources": [
+        {
+          "type": "web",
+          "url": "https://www.vidio.com/live/205-indosiar/"
+        },
         {
           "type": "web",
           "url": "https://www.vidio.com/live"
@@ -45,6 +53,10 @@
       "sources": [
         {
           "type": "web",
+          "url": "https://www.rctiplus.com/tv/mnctv"
+        },
+        {
+          "type": "web",
           "url": "https://www.rctiplus.com/"
         }
       ]
@@ -55,6 +67,10 @@
       "category": "TV Nasional",
       "note": "Halaman penyedia resmi; beberapa menuju katalog, akses dapat berbeda.",
       "sources": [
+        {
+          "type": "web",
+          "url": "https://www.rctiplus.com/tv/gtv"
+        },
         {
           "type": "web",
           "url": "https://www.rctiplus.com/"
@@ -779,7 +795,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-13T04:41:21.106448+00:00",
+  "updated_at": "2026-12-13T09:35:50.877620+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
