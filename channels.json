@@ -294,7 +294,7 @@
       "id": "cnbcid",
       "name": "CNBC Indonesia",
       "category": "Berita Indonesia",
-      "note": "Kandidat HLS pada domain broadcaster/grup media yang tercantum di daftar publik; belum diuji atau dikonfirmasi izin integrasinya. Portal resmi sebagai cadangan.",
+      "note": "Player resmi lancar di Vietnam tanpa VPN, 11 Desember 2026. Discovery YouTube tetap aktif.",
       "sources": [
         {
           "type": "web",
@@ -795,7 +795,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-15T03:52:07.667101+00:00",
+  "updated_at": "2026-12-15T14:10:11.052494+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
