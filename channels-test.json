@@ -567,11 +567,6 @@
       "note": "Sumber resmi; CNN/FOX dan layanan lain dapat memerlukan langganan atau wilayah tertentu.",
       "sources": [
         {
-          "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=QB5BNdBFujE",
-          "origin": "YouTube Data API"
-        },
-        {
           "type": "web",
           "url": "https://www.bloomberg.com/live"
         }
@@ -807,7 +802,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-17T13:27:51.788621+00:00",
+  "updated_at": "2026-12-17T22:15:29.253185+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
