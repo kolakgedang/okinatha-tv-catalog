@@ -772,11 +772,6 @@
       "note": "Portal resmi dan discovery YouTube BTV.",
       "sources": [
         {
-          "type": "youtube",
-          "url": "https://www.youtube.com/watch?v=gEGaDfGzi7Y",
-          "origin": "YouTube Data API"
-        },
-        {
           "type": "web",
           "url": "https://www.beritasatu.com/btv-live-streaming"
         }
@@ -807,7 +802,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-20T05:17:31.692177+00:00",
+  "updated_at": "2026-12-20T12:37:12.545111+00:00",
   "runner_verified_channels": 1,
   "runner_verified_sources": 1
 }
